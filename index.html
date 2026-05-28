@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Flow Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0f0e0c; --cream: #f7f4ee; --warm: #f2ede3;
+  --accent: #c8612a; --accent-light: #f0c9b0; --accent-dark: #8c3d18;
+  --muted: #7a7570; --border: rgba(15,14,12,0.1);
+  --ff-d: 'Playfair Display', Georgia, serif;
+  --ff-b: 'DM Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-b); background: var(--cream); color: var(--ink); margin: 0; }
+
+/* ── CAPA ── */
+.capa {
+  background: var(--ink);
+  padding: clamp(32px, 6vw, 64px) clamp(24px, 6vw, 64px);
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.capa::before {
+  content: '';
+  position: absolute; top: -120px; right: -120px;
+  width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,97,42,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.capa-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
+.capa-logo { font-family: var(--ff-d); font-size: 20px; font-weight: 900; color: var(--cream); }
+.capa-logo span { color: var(--accent); font-style: italic; }
+.capa-doc { font-size: 11px; color: rgba(247,244,238,0.3); letter-spacing: .08em; }
+
+.capa-mid { position: relative; }
+.capa-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.capa-h1 {
+  font-family: var(--ff-d);
+  font-size: clamp(44px, 8vw, 80px);
+  font-weight: 900; color: var(--cream);
+  line-height: 1.0; letter-spacing: -2px; margin-bottom: 14px;
+}
+.capa-h1 em { font-style: italic; color: var(--accent-light); display: block; }
+.capa-tagline {
+  font-size: clamp(14px, 2vw, 18px);
+  color: rgba(247,244,238,0.5); font-weight: 300;
+  line-height: 1.65; border-left: 2px solid var(--accent);
+  padding-left: 16px; max-width: 480px;
+}
+
+.capa-bottom {}
+.capa-line { border: none; border-top: 0.5px solid rgba(247,244,238,0.1); margin-bottom: 20px; }
+.capa-label { font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(247,244,238,0.3); margin-bottom: 6px; }
+.capa-nome { font-family: var(--ff-d); font-size: clamp(18px, 3vw, 24px); font-weight: 700; color: var(--cream); margin-bottom: 3px; }
+.capa-sub { font-size: 12px; color: rgba(247,244,238,0.45); }
+
+/* ── LAYOUT ── */
+.content { max-width: 860px; margin: 0 auto; }
+
+.section { padding: clamp(40px, 6vw, 72px) clamp(24px, 6vw, 64px); border-bottom: 0.5px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section.dark { background: var(--ink); }
+.section.warm { background: var(--warm); }
+
+.eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.eyebrow.dim { color: rgba(247,244,238,0.4); }
+.sec-title { font-family: var(--ff-d); font-size: clamp(24px, 4vw, 36px); font-weight: 700; color: var(--ink); letter-spacing: -1px; line-height: 1.15; margin-bottom: 8px; }
+.sec-title em { font-style: italic; color: var(--accent); }
+.sec-title.lt { color: var(--cream); }
+.sec-title.lt em { color: var(--accent-light); }
+.sec-sub { font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.7; max-width: 600px; margin-bottom: 28px; }
+.sec-sub.lt { color: rgba(247,244,238,0.5); }
+
+/* ── GRID ── */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+/* ── CARD ── */
+.card { background: white; border: 0.5px solid var(--border); padding: 20px; }
+.card.al { border-left: 3px solid var(--accent); }
+.card.ml { border-left: 3px solid var(--accent-dark); }
+.card.dl { border-left: 3px solid var(--ink); }
+.card-icon { font-size: 22px; margin-bottom: 10px; }
+.card-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.card-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.card-tags { font-size: 11px; color: var(--muted); margin-top: 10px; }
+.card-eyebrow { font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+.card-eyebrow.mid { color: var(--accent-dark); }
+.card-eyebrow.dim { color: var(--muted); }
+
+/* ── DORES ── */
+.dores { display: flex; flex-direction: column; gap: 6px; }
+.dor { display: flex; gap: 14px; padding: 16px 18px; background: white; border: 0.5px solid var(--border); border-left: 3px solid var(--accent); align-items: flex-start; }
+.dor-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.dor-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.dor-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── CRONOGRAMA ── */
+.fases { display: flex; flex-direction: column; gap: 6px; }
+.fase { display: flex; gap: 16px; padding: 16px 18px; background: white; border: 0.5px solid var(--border); align-items: flex-start; flex-wrap: wrap; }
+.fase-num { flex-shrink: 0; }
+.fase-tag { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.fase-semanas { font-size: 13px; font-weight: 600; color: var(--ink); }
+.fase-body { flex: 1; min-width: 180px; }
+.fase-nome { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.fase-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.fase-pill { flex-shrink: 0; }
+.pill { display: inline-block; font-size: 10px; font-weight: 500; padding: 3px 10px; border-radius: 99px; }
+.pill.verde  { background: #E1F5EE; color: #085041; }
+.pill.azul   { background: #E6F1FB; color: #0C447C; }
+.pill.laranja{ background: #FAEEDA; color: #633806; }
+
+/* ── PILARES ── */
+.pilares { display: flex; flex-direction: column; gap: 6px; }
+.pilar { background: white; border: 0.5px solid var(--border); padding: 22px; }
+.pilar.p1 { border-left: 4px solid var(--accent); }
+.pilar.p2 { border-left: 4px solid var(--accent-dark); }
+.pilar.p3 { border-left: 4px solid var(--ink); }
+.pilar-num { font-family: var(--ff-d); font-size: 44px; font-weight: 900; opacity: .08; line-height: 1; float: right; margin: -4px 0 0 16px; }
+.pilar-titulo { font-family: var(--ff-d); font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.pilar-titulo em { font-style: italic; }
+.p1 .pilar-titulo em { color: var(--accent); }
+.p2 .pilar-titulo em { color: var(--accent-dark); }
+.p3 .pilar-titulo em { color: var(--muted); }
+.pilar-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+.pilar-tags { font-size: 11px; color: var(--muted); }
+
+/* ── COMPARATIVO ── */
+.comp-table { width: 100%; border-collapse: collapse; }
+.comp-table th, .comp-table td { padding: 12px 14px; font-size: 13px; border-bottom: 0.5px solid var(--border); text-align: left; vertical-align: top; }
+.comp-table thead th { background: var(--ink); color: rgba(247,244,238,0.5); font-weight: 600; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.comp-table thead th:last-child { background: #1a1816; color: var(--accent-light); }
+.comp-table tbody td { color: var(--muted); background: white; }
+.comp-table tbody td:last-child { color: var(--ink); font-weight: 500; background: rgba(200,97,42,0.04); }
+
+/* ── INVESTIMENTO ── */
+.valor-hero { background: var(--ink); padding: 32px 36px; margin-bottom: 16px; position: relative; overflow: hidden; }
+.valor-hero::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,97,42,0.2) 0%, transparent 70%);
+}
+.valor-hero-inner { position: relative; }
+.valor-label { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.valor-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.valor-rs { font-size: 22px; font-weight: 600; color: rgba(247,244,238,0.55); }
+.valor-num { font-family: var(--ff-d); font-size: 60px; font-weight: 900; color: var(--cream); line-height: 1; letter-spacing: -3px; }
+.valor-parcel { font-size: 14px; color: var(--accent); font-weight: 400; margin-bottom: 4px; }
+.valor-promo { font-size: 11px; font-weight: 600; color: var(--accent-dark); margin-bottom: 14px; }
+.valor-sep { border: none; border-top: 0.5px solid rgba(247,244,238,0.08); margin: 14px 0; }
+.valor-desc { font-size: 13px; color: rgba(247,244,238,0.55); line-height: 1.65; font-weight: 300; }
+
+.includes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 20px; }
+.inc-item { display: flex; gap: 8px; align-items: flex-start; }
+.inc-check { font-size: 12px; font-weight: 700; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.inc-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.inc-text strong { color: var(--ink); font-weight: 500; }
+
+.opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.opc { border: 0.5px solid var(--border); padding: 18px; background: white; }
+.opc.dest { border: 1.5px solid var(--accent); background: rgba(200,97,42,0.03); }
+.opc-tag { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.opc-nome { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.opc-valor { font-family: var(--ff-d); font-size: 22px; font-weight: 900; color: var(--ink); margin-bottom: 5px; }
+.opc.dest .opc-valor { color: var(--accent-dark); }
+.opc-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* ── PROCESSO ── */
+.processo { display: flex; flex-direction: column; }
+.proc-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
+.proc-item:last-child { border-bottom: none; }
+.proc-n { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: white; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.proc-titulo { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.proc-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.proc-prazo { font-size: 11px; color: var(--accent); font-weight: 500; margin-top: 4px; }
+
+/* ── GARANTIA ── */
+.garantia { background: var(--warm); border: 0.5px solid var(--border); padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start; }
+.gar-icon { font-size: 28px; flex-shrink: 0; }
+.gar-title { font-family: var(--ff-d); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.gar-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── PRINCÍPIO ── */
+.principio { background: var(--ink); padding: 28px 32px; }
+.principio-frase { font-family: var(--ff-d); font-size: 18px; font-weight: 700; color: var(--cream); line-height: 1.35; margin-bottom: 10px; }
+.principio-frase em { font-style: italic; color: var(--accent-light); }
+.principio-sub { font-size: 13px; color: rgba(247,244,238,0.5); line-height: 1.65; font-weight: 300; }
+
+/* ── SOBRE ── */
+.sobre-card { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.sobre-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--ff-d); font-size: 32px; font-weight: 900; color: var(--cream); flex-shrink: 0; }
+.sobre-nome { font-family: var(--ff-d); font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.sobre-cargo { font-size: 12px; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+.sobre-bio { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 10px; }
+.sobre-info { font-size: 12px; color: var(--muted); }
+
+/* ── CTA FINAL ── */
+.cta-final { background: var(--ink); padding: clamp(40px, 6vw, 64px) clamp(24px, 6vw, 64px); text-align: center; position: relative; overflow: hidden; }
+.cta-final::before {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,97,42,0.15) 0%, transparent 70%);
+}
+.cta-inner { position: relative; }
+.cta-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.cta-titulo { font-family: var(--ff-d); font-size: clamp(28px, 5vw, 44px); font-weight: 900; color: var(--cream); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; }
+.cta-titulo em { font-style: italic; color: var(--accent-light); }
+.cta-sub { font-size: 15px; color: rgba(247,244,238,0.5); font-weight: 300; max-width: 440px; margin: 0 auto 28px; line-height: 1.65; }
+.cta-btn {
+  display: inline-block; background: var(--accent); color: white;
+  padding: 16px 40px; font-size: 14px; font-weight: 600;
+  letter-spacing: .04em; text-decoration: none; margin-bottom: 14px;
+}
+.cta-nota { font-size: 12px; color: rgba(247,244,238,0.3); margin-bottom: 24px; }
+.cta-contatos { font-size: 13px; color: rgba(247,244,238,0.5); line-height: 2.0; }
+.cta-contatos span { color: var(--accent-light); font-weight: 500; }
+
+/* ── RODAPÉ ── */
+.rodape { background: var(--ink); border-top: 0.5px solid rgba(247,244,238,0.06); padding: 20px clamp(24px, 6vw, 64px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.rod-logo { font-family: var(--ff-d); font-size: 14px; font-weight: 900; color: rgba(247,244,238,0.35); }
+.rod-logo span { color: rgba(200,97,42,0.5); font-style: italic; }
+.rod-info { font-size: 10px; color: rgba(247,244,238,0.2); }
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .capa { padding: 28px 22px; }
+  .section { padding: 36px 22px; }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .opcoes { grid-template-columns: 1fr; }
+  .includes { grid-template-columns: 1fr; }
+  .fase { flex-direction: column; gap: 8px; }
+  .sobre-card { flex-direction: column; }
+  .comp-table th, .comp-table td { padding: 10px 8px; font-size: 11px; }
+  .rodape { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="capa">
+  <div class="capa-top">
+    <div class="capa-logo">Flow <span>Marketing</span></div>
+    <div class="capa-doc">Proposta Comercial · 2025</div>
+  </div>
+
+  <div class="capa-mid">
+    <div class="capa-eyebrow">Programa de Consultoria Estratégica · 12 semanas</div>
+    <div class="capa-h1">
+      Marketing e gestão
+      <em>em um só fluxo.</em>
+    </div>
+    <div class="capa-tagline">Para profissionais liberais e autônomos que querem o negócio rodando de forma contínua — sem travar, sem improvisar.</div>
+  </div>
+
+  <div class="capa-bottom">
+    <div class="capa-line"></div>
+    <div class="capa-label">Apresentado por</div>
+    <div class="capa-nome">Renata Perlingeiro</div>
+    <div class="capa-sub">Consultora estratégica · Fundadora do Flow Marketing</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- PARA QUEM É -->
+<div class="section">
+  <div class="eyebrow">Para quem é este programa</div>
+  <div class="sec-title">Feito para quem <em>faz tudo sozinho</em><br>e está cansado disso.</div>
+  <div class="sec-sub">O Flow Marketing foi desenhado para profissionais que são excelentes no que fazem — mas que travam quando o assunto é marketing e gestão do próprio negócio.</div>
+  <div class="grid3">
+    <div class="card"><div class="card-icon">⚖️</div><div class="card-title">Advogados e advogadas</div><div class="card-body">Querem atrair os clientes certos sem parecer que estão vendendo.</div></div>
+    <div class="card"><div class="card-icon">🥗</div><div class="card-title">Nutricionistas</div><div class="card-body">Somem das redes quando a agenda enche — e perdem novos clientes por isso.</div></div>
+    <div class="card"><div class="card-icon">🏛️</div><div class="card-title">Arquitetos e arquitetas</div><div class="card-body">Têm portfólio incrível mas não sabem como mostrar de forma consistente.</div></div>
+    <div class="card"><div class="card-icon">💆</div><div class="card-title">Psicólogos e terapeutas</div><div class="card-body">Precisam de presença digital sem abrir mão da ética e do sigilo.</div></div>
+    <div class="card"><div class="card-icon">📊</div><div class="card-title">Consultores e coaches</div><div class="card-body">Têm expertise mas não têm método de marketing que reflita seu valor real.</div></div>
+    <div class="card"><div class="card-icon">🎨</div><div class="card-title">Criativos e designers</div><div class="card-body">Criam para os outros mas travam ao comunicar o próprio trabalho.</div></div>
+  </div>
+</div>
+
+<!-- O PROBLEMA -->
+<div class="section warm">
+  <div class="eyebrow">O problema que este programa resolve</div>
+  <div class="sec-title">Seu negócio trava.<br><em>E você sabe por quê.</em></div>
+  <div class="sec-sub">Não é falta de competência. É falta de um sistema integrado que una marketing e gestão numa rotina que funciona — mesmo nas semanas mais pesadas.</div>
+  <div class="dores">
+    <div class="dor"><div class="dor-icon">🔄</div><div><div class="dor-title">O ciclo que não termina</div><div class="dor-body">Você posta por alguns dias, a agenda enche, some das redes por semanas, volta sentindo culpa. E recomeça do zero toda vez.</div></div></div>
+    <div class="dor"><div class="dor-icon">🎯</div><div><div class="dor-title">Marketing sem direção</div><div class="dor-body">Você produz conteúdo sem saber se está falando com as pessoas certas — e não consegue medir se está funcionando.</div></div></div>
+    <div class="dor"><div class="dor-icon">⏳</div><div><div class="dor-title">Tempo que não existe</div><div class="dor-body">Você sabe que precisa fazer marketing, mas no fim do dia o que sobra é exaustão — não criatividade.</div></div></div>
+    <div class="dor"><div class="dor-icon">💸</div><div><div class="dor-title">Leads inconsistentes</div><div class="dor-body">Alguns meses chegam clientes, outros não vem ninguém — e você não sabe o que fez diferente.</div></div></div>
+    <div class="dor"><div class="dor-icon">🤹</div><div><div class="dor-title">Marketing e gestão separados</div><div class="dor-body">Você tenta resolver cada problema isolado — uma ferramenta pra isso, um curso pra aquilo — mas nada se conecta.</div></div></div>
+  </div>
+</div>
+
+<!-- OS PILARES -->
+<div class="section">
+  <div class="eyebrow">O método</div>
+  <div class="sec-title">Três pilares.<br><em>Um só fluxo.</em></div>
+  <div class="sec-sub">O Flow Marketing integra posicionamento, sistema operacional e crescimento contínuo — com IA como ferramenta de suporte e sua voz como centro de tudo.</div>
+  <div class="pilares" style="margin-bottom: 28px;">
+    <div class="pilar p1">
+      <div class="pilar-num">01</div>
+      <div class="card-eyebrow">Pilar 1 · Fundação</div>
+      <div class="pilar-titulo">Posição <em>clara.</em></div>
+      <div class="pilar-desc">Antes de qualquer ação de marketing, definimos com precisão quem você serve, o que entrega de diferente e por que alguém pagaria mais por isso. Diagnóstico completo + mapa de posicionamento + proposta de valor única.</div>
+      <div class="pilar-tags">Diagnóstico do negócio · Mapa de posicionamento · Cliente ideal · Proposta de valor única</div>
+    </div>
+    <div class="pilar p2">
+      <div class="pilar-num">02</div>
+      <div class="card-eyebrow mid">Pilar 2 · Fluxo</div>
+      <div class="pilar-titulo">Sistema <em>funcionando.</em></div>
+      <div class="pilar-desc">Construímos o sistema operacional do negócio — calendário editorial, captação de leads, rotina de vendas e gestão integrados. A IA amplifica: cuida do operacional para você focar no que só você faz. Sua voz e essência permanecem no centro.</div>
+      <div class="pilar-tags">Calendário com IA · Captação de leads · Rotina de vendas · Gestão semanal · IA como suporte</div>
+    </div>
+    <div class="pilar p3">
+      <div class="pilar-num">03</div>
+      <div class="card-eyebrow dim">Pilar 3 · Crescimento</div>
+      <div class="pilar-titulo">Resultado <em>contínuo.</em></div>
+      <div class="pilar-desc">Com sistema rodando, o foco passa para escalar o que funciona e medir o que importa. Ajustes estratégicos mensais e preparação para o negócio crescer sem você estar em tudo o tempo todo.</div>
+      <div class="pilar-tags">Métricas de acompanhamento · Ajustes estratégicos · Escala do que funciona · Plano de continuidade</div>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="principio-frase">A IA <em>amplifica</em> quem você é.<br>Nunca <em>substitui</em> quem você é.</div>
+    <div class="principio-sub">Ferramentas inteligentes fazem o negócio rodar mais rápido — mas é a sua voz, a sua estratégia e o seu relacionamento com as pessoas que fazem o negócio crescer de verdade.</div>
+  </div>
+</div>
+
+<!-- CRONOGRAMA -->
+<div class="section warm">
+  <div class="eyebrow">Cronograma</div>
+  <div class="sec-title">12 semanas.<br><em>Cada uma com propósito.</em></div>
+  <div class="sec-sub">Online com encontros presenciais no Rio de Janeiro nas sessões de imersão e encerramento.</div>
+  <div class="fases">
+    <div class="fase">
+      <div class="fase-num"><div class="fase-tag">Fase 1</div><div class="fase-semanas">Semanas 1–2</div></div>
+      <div class="fase-body"><div class="fase-nome">Diagnóstico e imersão</div><div class="fase-desc">Mergulho profundo no negócio, mercado e cliente ideal. Entrega do mapa de posicionamento e proposta de valor.</div></div>
+      <div class="fase-pill"><span class="pill verde">Presencial · RJ</span></div>
+    </div>
+    <div class="fase">
+      <div class="fase-num"><div class="fase-tag">Fase 2</div><div class="fase-semanas">Semanas 3–6</div></div>
+      <div class="fase-body"><div class="fase-nome">Construção do sistema</div><div class="fase-desc">Calendário editorial, processo de vendas e rotina de gestão implementados com acompanhamento semanal.</div></div>
+      <div class="fase-pill"><span class="pill azul">Online</span></div>
+    </div>
+    <div class="fase">
+      <div class="fase-num"><div class="fase-tag">Fase 3</div><div class="fase-semanas">Semanas 7–10</div></div>
+      <div class="fase-body"><div class="fase-nome">Ajuste e aceleração</div><div class="fase-desc">Primeiros resultados mensurados, estratégia ajustada com base em dados reais. Escala do que está funcionando.</div></div>
+      <div class="fase-pill"><span class="pill laranja">Híbrido</span></div>
+    </div>
+    <div class="fase">
+      <div class="fase-num"><div class="fase-tag">Fase 4</div><div class="fase-semanas">Semanas 11–12</div></div>
+      <div class="fase-body"><div class="fase-nome">Entrega e autonomia</div><div class="fase-desc">Sistema rodando de forma independente. Manual entregue, plano dos próximos 90 dias e 30 dias de suporte.</div></div>
+      <div class="fase-pill"><span class="pill verde">Presencial · RJ</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ENTREGÁVEIS -->
+<div class="section">
+  <div class="eyebrow">O que você recebe</div>
+  <div class="sec-title">Tudo que precisa<br>para <em>entrar em fluxo.</em></div>
+  <div class="sec-sub">Ao final das 12 semanas você tem um sistema completo documentado — não uma estratégia no papel, mas um método funcionando no seu negócio.</div>
+  <div class="grid4">
+    <div class="card"><div class="card-icon">🗺️</div><div class="card-title">Mapa de posicionamento</div><div class="card-body">Documento com seu diferencial, cliente ideal e proposta de valor.</div></div>
+    <div class="card"><div class="card-icon">📅</div><div class="card-title">Calendário editorial 90 dias</div><div class="card-body">Posts, reels e stories com temas, textos e roteiros.</div></div>
+    <div class="card"><div class="card-icon">🤖</div><div class="card-title">IA configurada pro seu negócio</div><div class="card-body">Ferramentas treinadas no seu tom de voz e nicho específico.</div></div>
+    <div class="card"><div class="card-icon">📊</div><div class="card-title">Painel de métricas</div><div class="card-body">As 6 métricas de acompanhamento prontas para usar.</div></div>
+    <div class="card"><div class="card-icon">🎯</div><div class="card-title">Processo de vendas</div><div class="card-body">Roteiro de abordagem e conversão adaptado ao seu estilo.</div></div>
+    <div class="card"><div class="card-icon">📋</div><div class="card-title">Manual do sistema</div><div class="card-body">Guia completo para manter tudo funcionando de forma autônoma.</div></div>
+    <div class="card"><div class="card-icon">🗓️</div><div class="card-title">Plano dos próximos 90 dias</div><div class="card-body">O que fazer após o programa para continuar crescendo.</div></div>
+    <div class="card"><div class="card-icon">💬</div><div class="card-title">30 dias de suporte</div><div class="card-body">Acesso via WhatsApp para dúvidas e ajustes rápidos.</div></div>
+  </div>
+</div>
+
+<!-- COMPARATIVO -->
+<div class="section warm">
+  <div class="eyebrow">Por que o Flow Marketing</div>
+  <div class="sec-title">O que nenhuma outra<br>solução <em>entrega junto.</em></div>
+  <div class="sec-sub">Consultorias de marketing ensinam estratégia mas não acompanham a execução. Consultorias de gestão não entendem de marketing digital. O Flow Marketing une os dois.</div>
+  <div style="overflow-x: auto;">
+    <table class="comp-table">
+      <thead>
+        <tr><th>O que você precisa</th><th>Mercado tradicional</th><th>Flow Marketing</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Estratégia de posicionamento</td><td>Entrega, sem execução</td><td>✓ Entrega + acompanha</td></tr>
+        <tr><td>Gestão integrada ao marketing</td><td>Não inclui</td><td>✓ Parte central do método</td></tr>
+        <tr><td>IA configurada pro seu nicho</td><td>Você configura sozinho</td><td>✓ Configurada no programa</td></tr>
+        <tr><td>Métricas de acompanhamento</td><td>Genérico ou nenhum</td><td>✓ 6 métricas personalizadas</td></tr>
+        <tr><td>Humanização preservada</td><td>IA genérica sem voz</td><td>✓ Sua voz no centro de tudo</td></tr>
+        <tr><td>Autonomia ao final</td><td>Dependência contínua</td><td>✓ Sistema roda sem você</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- INVESTIMENTO -->
+<div class="section">
+  <div class="eyebrow">Investimento · Valor de Lançamento</div>
+  <div class="valor-hero">
+    <div class="valor-hero-inner">
+      <div class="valor-label">Valor exclusivo para clientes fundadores</div>
+      <div class="valor-row">
+        <div class="valor-rs">R$</div>
+        <div class="valor-num">3.500</div>
+      </div>
+      <div class="valor-parcel">ou 3× de R$ 1.250 sem juros</div>
+      <div class="valor-promo">Exclusivo para as 2 primeiras vagas · Após o lançamento: R$ 5.500</div>
+      <div class="valor-sep"></div>
+      <div class="valor-desc">Valor exclusivo para os clientes fundadores — as 2 primeiras pessoas que entram no programa, ajudam a refinar o método com feedback real e recebem acompanhamento de máxima proximidade.</div>
+    </div>
+  </div>
+  <div class="includes">
+    <div class="inc-item"><div class="inc-check">✓</div><div class="inc-text"><strong>12 sessões</strong> de acompanhamento individuais</div></div>
+    <div class="inc-item"><div class="inc-check">✓</div><div class="inc-text"><strong>2 encontros presenciais</strong> no Rio de Janeiro</div></div>
+    <div class="inc-item"><div class="inc-check">✓</div><div class="inc-text"><strong>8 entregáveis</strong> documentados e prontos</div></div>
+    <div class="inc-item"><div class="inc-check">✓</div><div class="inc-text"><strong>IA configurada</strong> no seu tom de voz e nicho</div></div>
+    <div class="inc-item"><div class="inc-check">✓</div><div class="inc-text"><strong>30 dias de suporte</strong> via WhatsApp</div></div>
+    <div class="inc-item"><div class="inc-check">✓</div><div class="inc-text"><strong>Acesso</strong> às ferramentas e templates do método</div></div>
+  </div>
+  <div class="opcoes">
+    <div class="opc">
+      <div class="opc-tag">Opção 1</div>
+      <div class="opc-nome">Pagamento único</div>
+      <div class="opc-valor">R$ 3.500</div>
+      <div class="opc-desc">À vista via PIX ou transferência. Acesso imediato ao programa.</div>
+    </div>
+    <div class="opc dest">
+      <div class="opc-tag">Opção 2 · Mais escolhida</div>
+      <div class="opc-nome">3 parcelas</div>
+      <div class="opc-valor">3× R$ 1.250</div>
+      <div class="opc-desc">Sem juros. 1ª parcela na assinatura, demais mensalmente.</div>
+    </div>
+    <div class="opc">
+      <div class="opc-tag">Opção 3</div>
+      <div class="opc-nome">Entrada + mensais</div>
+      <div class="opc-valor" style="font-size:18px;">R$ 1.500 + 2× R$ 1.000</div>
+      <div class="opc-desc">Entrada na assinatura + 2 parcelas mensais. Total R$ 3.500.</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMO COMEÇAR -->
+<div class="section warm">
+  <div class="eyebrow">Como começar</div>
+  <div class="sec-title">Do interesse<br>ao <em>primeiro dia.</em></div>
+  <div class="sec-sub">De zero à primeira sessão em menos de uma semana.</div>
+  <div class="processo">
+    <div class="proc-item">
+      <div class="proc-n">1</div>
+      <div><div class="proc-titulo">Sessão de alinhamento gratuita (30 min)</div><div class="proc-desc">Uma conversa para entender seu negócio e confirmar que o Flow Marketing é o programa certo pra você agora. Sem compromisso.</div><div class="proc-prazo">→ Agendamento via WhatsApp ou e-mail</div></div>
+    </div>
+    <div class="proc-item">
+      <div class="proc-n">2</div>
+      <div><div class="proc-titulo">Proposta personalizada e assinatura</div><div class="proc-desc">Com base na conversa, envio o contrato para assinatura digital em até 24h.</div><div class="proc-prazo">→ Contrato em até 24h após a sessão</div></div>
+    </div>
+    <div class="proc-item">
+      <div class="proc-n">3</div>
+      <div><div class="proc-titulo">Pagamento e confirmação</div><div class="proc-desc">Com contrato assinado e pagamento confirmado, agendamos a sessão de imersão.</div><div class="proc-prazo">→ Início em até 7 dias após a assinatura</div></div>
+    </div>
+    <div class="proc-item">
+      <div class="proc-n">4</div>
+      <div><div class="proc-titulo">Sessão de imersão — o programa começa</div><div class="proc-desc">Primeiro encontro presencial no Rio de Janeiro: 2h de diagnóstico e construção do mapa de posicionamento.</div><div class="proc-prazo">→ Presencial · Rio de Janeiro · 2 horas</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GARANTIA -->
+<div class="section">
+  <div class="garantia">
+    <div class="gar-icon">🛡️</div>
+    <div>
+      <div class="gar-title">Compromisso de resultado</div>
+      <div class="gar-desc">Se ao final das 4 primeiras semanas você não sentir que o programa está gerando valor real e clareza estratégica para o seu negócio, devolvemos integralmente o valor investido. Sem burocracia, sem questionamentos. Acredito tanto no que entrego que não preciso de você preso num contrato.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE RENATA -->
+<div class="section warm">
+  <div class="eyebrow">Quem vai te acompanhar</div>
+  <div class="sec-title">Renata <em>Perlingeiro.</em></div>
+  <div class="sec-sub">Consultora estratégica de marketing digital com anos de experiência atendendo profissionais liberais, autônomos e pequenas empresas no Rio de Janeiro e em todo o Brasil.</div>
+  <div class="sobre-card">
+    <div class="sobre-avatar">R</div>
+    <div style="flex:1; min-width: 200px;">
+      <div class="sobre-nome">Renata Perlingeiro</div>
+      <div class="sobre-cargo">Consultora Estratégica · Fundadora do Flow Marketing</div>
+      <div class="sobre-bio">Trabalhei anos entendendo por que profissionais talentosos travam quando o assunto é marketing e gestão do próprio negócio. O padrão que encontrei em cada cliente me levou a criar o Flow Marketing — um método que une os dois mundos de forma integrada, usando IA como amplificadora da sua essência, não como substituta da sua voz.</div>
+      <div class="sobre-info">📍 Rio de Janeiro · Brasil &nbsp;·&nbsp; 📱 @renata.flowmkt</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- fim content -->
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Próximo passo</div>
+    <div class="cta-titulo">Seu negócio pode<br>estar <em>em fluxo.</em></div>
+    <div class="cta-sub">A sessão de alinhamento é gratuita e sem compromisso. É só uma conversa — e pode ser o começo de tudo.</div>
+    <div style="font-size: 13px; color: rgba(247,244,238,0.4); margin-bottom: 24px; font-weight: 300;">Vagas limitadas — no máximo 2 clientes simultâneos.</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px;">Entre em contato e agende sua sessão gratuita</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+      <a href="https://wa.me/5521988012521?text=Olá%20Renata!%20Vi%20sua%20proposta%20do%20Flow%20Marketing%20e%20gostaria%20de%20agendar%20a%20sessão%20de%20alinhamento%20gratuita." target="_blank"
+         style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:white;padding:14px 32px;font-size:14px;font-weight:600;letter-spacing:.02em;text-decoration:none;width:280px;justify-content:center;white-space:nowrap;">
+        <span style="font-size:18px;">💬</span> WhatsApp · (21) 98801-2521
+      </a>
+      <a href="mailto:contato@flowmkt.com.br?subject=Sessão%20de%20alinhamento%20gratuita%20-%20Flow%20Marketing&body=Olá%20Renata!%20Vi%20sua%20proposta%20e%20gostaria%20de%20conversar%20sobre%20o%20programa."
+         style="display:inline-flex;align-items:center;gap:10px;background:rgba(247,244,238,0.08);border:0.5px solid rgba(247,244,238,0.2);color:var(--cream);padding:14px 32px;font-size:14px;font-weight:500;text-decoration:none;width:280px;justify-content:center;white-space:nowrap;">
+        <span style="font-size:18px;">✉️</span> contato@flowmkt.com.br
+      </a>
+      <a href="https://instagram.com/renata.flowmkt" target="_blank"
+         style="display:inline-flex;align-items:center;gap:10px;background:rgba(247,244,238,0.08);border:0.5px solid rgba(247,244,238,0.2);color:var(--cream);padding:14px 32px;font-size:14px;font-weight:500;text-decoration:none;width:280px;justify-content:center;white-space:nowrap;">
+        <svg width="17" height="17" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;vertical-align:middle;"><defs><linearGradient id="iggrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f09433"/><stop offset="25%" style="stop-color:#e6683c"/><stop offset="50%" style="stop-color:#dc2743"/><stop offset="75%" style="stop-color:#cc2366"/><stop offset="100%" style="stop-color:#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#iggrad)"/><circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.1" fill="white"/></svg> @renata.flowmkt
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- RODAPÉ -->
+<div class="rodape">
+  <div class="rod-logo">Flow <span>Marketing</span></div>
+  <div class="rod-info">flowmkt.com.br · © 2025 · Proposta válida por 15 dias</div>
+</div>
+
+</body>
+</html>
